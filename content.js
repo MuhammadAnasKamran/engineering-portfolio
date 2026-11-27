@@ -37,9 +37,69 @@ window.CONTENT = {
       "name": "Microsoft Outlook",
       "initials": "",
       "src": "assets/logos/outlook.svg"
+    },
+    "eformula": {
+      "name": "PolyU E-Formula Racing Team",
+      "initials": "E-Formula",
+      "src": "assets/logos/PolyU-eFormula-logo-transparent.png",
+      "wordmark": true
     }
   },
   "projects": [
+    {
+      "id": "hv-charger-box",
+      "name": "HV Charger Box",
+      "description": "A mains-powered 400 V battery-pack charger designed, built and tested for PolyU's Formula Student electric race car.",
+      "role": "Electrical Team Member",
+      "organization": "PolyU E-Formula Racing Team",
+      "dates": "2025 – 2026",
+      "skills": [
+        "High Voltage",
+        "Circuit Design",
+        "Shapr3D",
+        "3D Printing",
+        "EasyEDA"
+      ],
+      "problem": "The electric race car's battery pack, known as the tractive accumulator in Formula Student, needed a charger that could run from mains power and provide a 400 V charging output. The charger had to combine power conversion, protection, switching and voltage indication inside one enclosure. It also needed to be transported safely to the competition and checked thoroughly before being connected to the car's battery pack.",
+      "myRole": "I owned the charger box from circuit design through component integration, assembly, testing and completion. I designed its power and safety circuitry, including RCBO protection, AC/DC conversion, relay control and the main contactor. I integrated eight subsystems into one enclosure: the RCBO, relay, AC/DC converter, main contactor, main charging module, discharge PCB, shutdown PCB and voltmeter. I also soldered and assembled the team-designed shutdown and discharge PCBs, then integrated them into the charger wiring. My work included crimping and labeling the Molex connections, installing locking HV connectors with heavy-duty tooling and assembling wiring harnesses with protective sheathing and heat-shrink insulation. I created block-level schematics in EasyEDA so my teammates could follow the charger circuits. I also collaborated with the vehicle dynamics team on the charger's mechanical enclosure.",
+      "insights": [
+        {
+          "title": "The enclosure was part of the safety design",
+          "body": "The shutdown and discharge PCBs had to remain physically separated to prevent electrical contact and potential short circuits. I designed a custom enclosure in Shapr3D and 3D-printed it. The discharge PCB mounts on the base, while the shutdown PCB mounts on a removable upper frame. Screws secure the upper frame during use, and removing them provides access to the boards when work is needed."
+        },
+        {
+          "title": "Testing continued after the charger was assembled",
+          "body": "Before connecting the battery pack, I tested the interlock, continuity and insulation and measured the output voltages. These checks verified more than whether the charger could produce an output. They also checked the wiring and safety functions needed before energizing the battery pack. I repeated the tests before and after shipping. The post-shipping checks confirmed that the charger continued to operate without functional shipping damage."
+        }
+      ],
+      "outcome": "The completed charger provided a stable 400 V output. It was shipped to the team's competition site, installed in the car and operated successfully during competition and race use. The EasyEDA documentation gave my teammates a readable record of the charger circuits, while the custom enclosure kept the assembled boards organized and physically separated.",
+      "logo": "eformula",
+      "media": {
+        "aspect": "4 / 3",
+        "items": [
+          {
+            "src": "assets/projects/hv-charger-box-1.jpg?v=1",
+            "alt": "The assembled HV charger box enclosure with its front panel, connectors and controls",
+            "position": "50% 50%"
+          },
+          {
+            "src": "assets/projects/hv-charger-box-2.jpg?v=1",
+            "alt": "Inside the charger box, showing the wiring, contactor and power conversion modules",
+            "position": "50% 50%"
+          },
+          {
+            "src": "assets/projects/hv-charger-box-3.jpg?v=1",
+            "alt": "The 3D-printed enclosure holding the discharge and shutdown PCBs",
+            "position": "50% 50%"
+          },
+          {
+            "src": "assets/projects/hv-charger-box-4.jpg?v=1",
+            "alt": "The completed charger box with its locking high-voltage connectors and labelled wiring",
+            "position": "50% 50%"
+          }
+        ]
+      }
+    },
     {
       "id": "gpu-immersion-cooling",
       "name": "Control Board for GPU Immersion Cooling",
@@ -132,15 +192,15 @@ window.CONTENT = {
         "3D Printing",
         "Mechanical Assembly"
       ],
-      "problem": "A power-station generator has to be checked for current leakage around its whole stator. This robot is a ring that clamps around the stator and drives along and around it. Compressed-air pistons tighten its grip and push the sensors down toward the stator. The ring splits into six sections so it is easy to store and carry, so air and power had to cross every joint without getting in the way.",
-      "myRole": "I was the student assistant in a six-person team led by a professor. I helped assemble the prototype in aluminium, ABS and carbon fibre, and redesigned parts that had design problems.",
+      "problem": "A power-station generator has to be checked for current leakage around its whole stator. This robot is a ring that clamps around the stator and drives around its circumference. Compressed-air pistons tighten its grip and push the sensors down toward the stator. The ring separates into six sections so it is easier to store and carry. This created a design challenge: pneumatic tubing and electrical cables had to cross joints that could be disconnected.",
+      "myRole": "I was the student assistant in a six-person team led by a professor, with my work focused on mechanical assembly and a targeted design improvement. I assembled mechanical components for the six-section prototype, working with aluminium, ABS and carbon fibre. My assembly work included precision drilling, threading, tapping and thermal-insert installation on 3D-printed parts. I also designed a pass-through for pneumatic tubing and electrical cables across the robot's detachable joints, modeling it in Shapr3D and AutoCAD. The leakage-detection sensors and electronics were developed by my teammates.",
       "insights": [
         {
-          "title": "Air and power have to cross joints that come apart",
-          "body": "The original design ran one continuous air tube across all six sections, so the tube carried the load between them and was pulled tight whenever sections separated. I designed a pass-through that lets the tube slide freely, and a 3D-printed connector that carries both the air lines and the heavy-gauge wiring across each joint."
+          "title": "The air line must remain free when the robot comes apart",
+          "body": "The original design ran one continuous pneumatic line across the detachable joints. Separating the ring sections could pull the line tight and place it under excessive tension. My pass-through supported disconnection for storage and prevented the continuous air line from becoming over-tensioned when the sections were separated. The assembly used a commercially available quick-disconnect connector and fittings. I did not design, manufacture or 3D-print that connector or its fittings."
         }
       ],
-      "outcome": "The team demonstrated the prototype live to CLP during the placement, with the robot moving around the stator and detecting leakage.",
+      "outcome": "I installed and tested each design improvement on a laboratory stator section to verify its intended operation. The team subsequently demonstrated the penultimate prototype to CLP, with the robot moving around the stator and detecting leakage. The next iteration was intended to be the final version.",
       "logo": "clp",
       "media": {
         "aspect": "4 / 3",
@@ -199,7 +259,7 @@ window.CONTENT = {
     {
       "id": "generator-power-monitor",
       "name": "Power Monitor for a 3-Phase Generator",
-      "description": "An Arduino-based monitor that measures the output of a team-built 3-phase axial-flux generator.",
+      "description": "An Arduino-based monitoring circuit designed to measure voltage, current and power for a team-built three-phase axial-flux generator.",
       "role": "Coursework Project",
       "organization": "Dept. of EEE, PolyU",
       "dates": "Feb – Apr 2025",
@@ -209,19 +269,15 @@ window.CONTENT = {
         "INA219",
         "Rectifier Circuit"
       ],
-      "problem": "A generator is only useful if you know how much power it produces. Our team built a 3-phase axial-flux permanent-magnet generator, and it needed a way to measure its output voltage, current and power and show them clearly.",
-      "myRole": "I built the power-monitoring subsystem: a rectifier, an INA219 sensor read by an Arduino, and firmware that calculates output power and shows voltage, current and power on a small screen.",
+      "problem": "Our team built a three-phase axial-flux permanent-magnet generator and needed a way to measure its electrical output. The intended monitor would calculate voltage, current and power and display the values on a small screen. The INA219 sensor used for the monitor measures DC only, so the sensing circuit also required a rectifier stage.",
+      "myRole": "I designed a four-diode bridge rectifier with a smoothing capacitor to convert AC into DC for the INA219 sensor. I assembled the rectifier and sensing circuit on a breadboard, connected the INA219 to an Arduino Nano and wrote the C++ firmware. The firmware calculated voltage, current and power and displayed the values on a 16 × 2 LCD. The generator itself, its SOLIDWORKS models and its 3D-printed components were produced by my teammates.",
       "insights": [
         {
-          "title": "The sensor reads DC, but the generator makes AC",
-          "body": "The INA219 can only measure DC, while a 3-phase generator produces AC. So the monitor starts with a rectifier that converts the output to DC before the sensor reads it."
-        },
-        {
-          "title": "The monitor could not wait for the generator",
-          "body": "The generator was still being built, so I tested the monitor on its own. I fed it from the lab's AC power supply in place of the generator and checked its readings against a multimeter."
+          "title": "The voltage-sensing circuit could be tested independently",
+          "body": "The generator was still being developed, so I tested the voltage-sensing path without waiting for a usable generator output. I injected DC from a bench supply to mimic the rectified output, then compared the voltage shown on the display with the voltage applied by the supply. This allowed me to check the sensor, firmware and display as one voltage-sensing chain."
         }
       ],
-      "outcome": "The monitor worked, and its readings agreed with the multimeter. The generator itself did not produce usable output, so the monitor was never used on its real source.",
+      "outcome": "The displayed voltage readings matched the voltage applied by the bench DC supply. This verified the voltage-sensing path only. The rectifier stage was not exercised because no AC passed through it. Current and power measurements were also not tested. The generator did not produce usable output, so the monitor never ran end-to-end on its intended source.",
       "logo": "polyu",
       "media": {
         "aspect": "3 / 4",

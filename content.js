@@ -52,7 +52,7 @@ window.CONTENT = {
       "description": "A mains-powered 400 V battery-pack charger designed, built and tested for PolyU's Formula Student electric race car.",
       "role": "Electrical Team Member",
       "organization": "PolyU E-Formula Racing Team",
-      "dates": "2025 – 2026",
+      "dates": "Nov 2025 – Nov 2026",
       "skills": [
         "High Voltage",
         "Circuit Design",

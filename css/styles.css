@@ -70,29 +70,29 @@ body::before {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-color: #244778;
+  background-color: var(--bg);
   background-image:
-    /* Bright dappled sunlight highlights */
-    radial-gradient(ellipse 52% 34% at 62% 20%, rgba(196, 228, 255, 0.78) 0%, rgba(128, 184, 242, 0.34) 44%, transparent 72%),
-    radial-gradient(ellipse 48% 32% at 24% 64%, rgba(186, 222, 255, 0.72) 0%, rgba(118, 176, 238, 0.30) 46%, transparent 74%),
-    radial-gradient(ellipse 44% 28% at 80% 78%, rgba(176, 216, 255, 0.58) 0%, transparent 68%),
-    /* High-contrast diagonal sunlight shafts & deep shadow troughs */
+    /* Soft dappled cool sunlight blooms */
+    radial-gradient(ellipse 62% 40% at 58% 22%, rgba(146, 194, 242, 0.50) 0%, rgba(102, 152, 208, 0.20) 46%, transparent 74%),
+    radial-gradient(ellipse 56% 36% at 22% 62%, rgba(138, 186, 236, 0.44) 0%, rgba(92, 142, 198, 0.18) 48%, transparent 76%),
+    radial-gradient(ellipse 50% 34% at 78% 76%, rgba(132, 180, 232, 0.36) 0%, transparent 70%),
+    /* Diagonal sunlight & shadow bands sweeping upper-left to lower-right */
     linear-gradient(
-      134deg,
-      rgba(16, 36, 68, 0.90) 0%,
-      rgba(22, 46, 86, 0.78) 12%,
-      rgba(154, 206, 255, 0.78) 23%,
-      rgba(202, 232, 255, 0.68) 27%,
-      rgba(18, 40, 76, 0.88) 40%,
-      rgba(14, 32, 62, 0.92) 50%,
-      rgba(148, 202, 255, 0.76) 62%,
-      rgba(196, 228, 255, 0.62) 67%,
-      rgba(18, 40, 76, 0.88) 79%,
-      rgba(136, 194, 250, 0.64) 91%,
-      rgba(14, 32, 62, 0.90) 100%
+      132deg,
+      rgba(34, 64, 106, 0.62) 0%,
+      rgba(52, 92, 144, 0.22) 14%,
+      rgba(128, 178, 228, 0.44) 25%,
+      rgba(156, 202, 246, 0.32) 30%,
+      rgba(38, 70, 114, 0.56) 44%,
+      rgba(32, 60, 100, 0.62) 52%,
+      rgba(124, 174, 224, 0.42) 64%,
+      rgba(150, 196, 242, 0.28) 69%,
+      rgba(38, 70, 114, 0.54) 81%,
+      rgba(116, 166, 218, 0.36) 93%,
+      rgba(32, 60, 100, 0.58) 100%
     ),
-    /* Rich slate-blue base */
-    linear-gradient(155deg, #3D6DA6 0%, #2B5286 50%, #3A69A1 100%);
+    /* Cohesive slate-blue base matching the glass hero */
+    linear-gradient(155deg, #5280B6 0%, #4470A5 50%, #3B659A 100%);
 }
 
 body::after {
@@ -187,9 +187,9 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Translucent slate-blue veil so the dramatic diagonal sunlight beams shine through the hero too */
+  /* Muted slate-blue glass surface that dissolves smoothly into the blueprint grid below */
   background:
-    linear-gradient(to bottom, rgba(58, 100, 152, 0.52) 0%, rgba(56, 98, 150, 0.42) 78%, rgba(56, 98, 150, 0) 100%);
+    linear-gradient(to bottom, #4673A9 0%, #4470A5 82%, rgba(68, 112, 165, 0) 100%);
 }
 
 /* Soft misty condensation vignette along the top & sides (open at bottom for seamless flow) */

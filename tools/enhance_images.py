@@ -144,9 +144,9 @@ def process(path):
         img = img.filter(ImageFilter.UnsharpMask(radius=1.8, percent=cfg["sharpen"], threshold=2))
         img = to_image(vignette(to_float(img), cfg["vignette"]))
 
-    out = OUT / f"{stem}.jpg"
-    # 4:4:4 chroma keeps coloured wires and PCB edges crisp; metadata not copied
-    img.save(out, "JPEG", quality=86, optimize=True, progressive=True, subsampling=0)
+    out = OUT / f"{stem}.webp"
+    # WebP is ~40-50% smaller than JPEG at the same visual quality; metadata not copied
+    img.save(out, "WEBP", quality=82, method=6)
     return out, img.size
 
 

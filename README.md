@@ -59,7 +59,8 @@ Edit `content.js`. Each project has the same fields:
    python3 tools/enhance_images.py
    ```
 3. In `content.js`, add or update the item in that project's `media.items`:
-   `{ "src": "assets/projects/<file>.jpg?v=1", "alt": "What the photo shows", "position": "50% 50%" }`
+   `{ "src": "assets/projects/<file>.webp?v=1", "alt": "What the photo shows", "position": "50% 50%" }`
+   - The script saves photos as WebP (much smaller than JPG, same quality).
    - `position` is the focus point used when the photo is cropped (x% y%).
    - Raise the `?v=` number whenever you replace a file that has the same name.
 

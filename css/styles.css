@@ -237,9 +237,9 @@ img { display: block; max-width: 100%; }
   z-index: 1;
   filter: url(#frosted-moisture-glass);
   will-change: filter;
-  /* Softly dissolve near the bottom edge so frosted cutouts never hard-clip */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
+  /* Fade completely to transparent well above the bottom edge so SVG displacement never leaves a bottom line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 88%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 88%);
 }
 
 .glass-hero__stage--clear {
@@ -287,25 +287,25 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-item--pcb {
-  left: 56%;
-  top: 52%;
-  width: clamp(175px, 21vw, 305px);
+  left: 60%;
+  top: 59%;
+  width: clamp(160px, 19vw, 265px);
   transform: rotate(-9deg);
 }
 
 /* 100% behind frosted glass (no static clear square) for depth & breathing room */
 .hero-item--ring {
   left: 43%;
-  top: 8%;
-  width: clamp(160px, 19vw, 265px);
+  top: 7%;
+  width: clamp(150px, 18vw, 250px);
   opacity: 0.92;
   transform: rotate(-4deg);
 }
 
 .hero-item--meter {
   left: 26%;
-  top: 64%;
-  width: clamp(165px, 20vw, 275px);
+  top: 62%;
+  width: clamp(140px, 17vw, 230px);
   opacity: 0.94;
   transform: rotate(10deg);
 }
@@ -318,11 +318,11 @@ img { display: block; max-width: 100%; }
 .clear-clip--2 { clip-path: inset(14% 10% 64% 72%); }
 .clear-frame--2 { top: 14%; left: 72%; width: 18%; height: 22%; }
 
-.clear-clip--3 { clip-path: inset(51% 80% 27% 4%); }
-.clear-frame--3 { top: 51%; left: 4%; width: 16%; height: 22%; }
+.clear-clip--3 { clip-path: inset(54% 80% 24% 4%); }
+.clear-frame--3 { top: 54%; left: 4%; width: 16%; height: 22%; }
 
-.clear-clip--4 { clip-path: inset(58% 18% 16% 56%); }
-.clear-frame--4 { top: 58%; left: 56%; width: 26%; height: 26%; }
+.clear-clip--4 { clip-path: inset(64% 16% 12% 60%); }
+.clear-frame--4 { top: 64%; left: 60%; width: 24%; height: 24%; }
 
 /* CAD / Illustrator selection box border + 8 crisp white handles */
 .clear-frame {
@@ -371,7 +371,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   z-index: 6;
   margin: 0;
-  font-size: clamp(4.2rem, 13vw, 11rem);
+  font-size: clamp(3.8rem, min(11.5vw, 15vh), 9.5rem);
   font-weight: 800;
   line-height: 0.94;
   letter-spacing: -0.045em;

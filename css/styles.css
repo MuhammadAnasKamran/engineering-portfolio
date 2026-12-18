@@ -233,13 +233,20 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 
+/* Wrapper applies the bottom fade strictly AFTER the SVG filter (fixes Safari compositing) */
+.glass-hero__frosted-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 90%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 90%);
+}
+
 .glass-hero__stage--frosted {
   z-index: 1;
   filter: url(#frosted-moisture-glass);
   will-change: filter;
-  /* Fade completely to transparent well above the bottom edge so SVG displacement never leaves a bottom line */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 88%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 88%);
 }
 
 .glass-hero__stage--clear {
@@ -291,6 +298,9 @@ img { display: block; max-width: 100%; }
   top: 59%;
   width: clamp(160px, 19vw, 265px);
   transform: rotate(-9deg);
+  /* Gently dissolve the bottom wrist edge so it never forms a hard cutoff line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 94%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 94%);
 }
 
 /* 100% behind frosted glass (no static clear square) for depth & breathing room */

@@ -29,7 +29,7 @@
   <meta property="og:image:alt" content="Muhammad Anas Kamran, BEng (Hons) Electrical Engineering, PolyU, holding a custom control board">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/styles.css?v=63">
+  <link rel="stylesheet" href="css/styles.css?v=64">
 </head>
 <body>
   <!-- SVG filter for pebbled wet/frosted glass micro-refraction -->
@@ -63,14 +63,17 @@
       </div>
     </div>
 
-    <!-- Layer 1: Full hardware collage seen through pebbled frosted wet glass -->
-    <div class="glass-hero__stage glass-hero__stage--frosted" aria-hidden="true">
-      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
-      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
-      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
-      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
-      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
-      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    <!-- Layer 1: Full hardware collage seen through pebbled frosted wet glass
+         Wrapped so the bottom fade mask runs strictly AFTER the SVG filter in Safari -->
+    <div class="glass-hero__frosted-wrap" aria-hidden="true">
+      <div class="glass-hero__stage glass-hero__stage--frosted">
+        <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+        <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+        <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+        <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+        <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+        <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+      </div>
     </div>
 
     <!-- Layer 2: Fixed editorial clear windows (clipped sharp cutouts aligned 1:1 with Layer 1) -->

@@ -79,7 +79,7 @@
   const email = `${profile.email.user}@${profile.email.domain}`;
   document.getElementById("intro").innerHTML = `
     <div>
-      <h1 class="intro__name">${esc(profile.name)}</h1>
+      <h2 class="intro__name">${esc(profile.name)}</h2>
     </div>
     <div class="intro__edu">
       ${logoHTML(profile.logo, "lg")}
@@ -99,6 +99,162 @@
         Outlook
       </a>
     </div>`;
+
+  /* ---------- Frosted glass hero: smooth scroll + cursor clear window ---------- */
+  const heroCue = document.querySelector(".glass-hero__cue");
+  if (heroCue) {
+    heroCue.addEventListener("click", (event) => {
+      const target = document.querySelector(heroCue.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  (() => {
+    const hero = document.getElementById("glass-hero");
+    const clearLayer = document.getElementById("hero-cursor-clear");
+    const frame = document.getElementById("hero-cursor-frame");
+    if (!hero || !clearLayer || !frame) return;
+
+    let active = false;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
+
+    const getBoxSize = () => ({
+      w: frame.offsetWidth || 176,
+      h: frame.offsetHeight || 140,
+    });
+
+    const render = () => {
+      rafId = 0;
+      const rect = hero.getBoundingClientRect();
+      const { w: boxW, h: boxH } = getBoxSize();
+      curX += (targetX - curX) * 0.24;
+      curY += (targetY - curY) * 0.24;
+
+      const left = curX - boxW / 2;
+      const top = curY - boxH / 2;
+      const right = Math.max(0, rect.width - (left + boxW));
+      const bottom = Math.max(0, rect.height - (top + boxH));
+      const cTop = Math.max(0, top);
+      const cLeft = Math.max(0, left);
+
+      clearLayer.style.clipPath = `inset(${cTop.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${cLeft.toFixed(1)}px)`;
+      frame.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
+
+      if (active && (Math.abs(targetX - curX) > 0.3 || Math.abs(targetY - curY) > 0.3)) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const showAt = (x, y, snap) => {
+      targetX = x;
+      targetY = y;
+      if (snap) {
+        curX = x;
+        curY = y;
+      }
+      active = true;
+      clearLayer.classList.add("is-active");
+      frame.classList.add("is-active");
+      if (!rafId) rafId = requestAnimationFrame(render);
+    };
+
+    const hide = () => {
+      active = false;
+      clearLayer.classList.remove("is-active");
+      frame.classList.remove("is-active");
+    };
+
+    /* Desktop hover interaction (mouse / trackpad) */
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hero.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = hero.getBoundingClientRect();
+        showAt(e.clientX - rect.left, e.clientY - rect.top, true);
+      });
+
+      hero.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = hero.getBoundingClientRect();
+        showAt(e.clientX - rect.left, e.clientY - rect.top, !active);
+      });
+
+      hero.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        hide();
+      });
+    }
+
+    /* Mobile touch interaction:
+       - Normal vertical swipe scrolls the portfolio down naturally.
+       - Touch & hold (or horizontal/free drag) glides the clear selection box
+         under your finger to reveal frosted hardware cutouts in sharp focus. */
+    let touchMode = "idle"; // "pending" | "loupe" | "scroll"
+    let startX = 0;
+    let startY = 0;
+    let holdTimer = 0;
+    const TOUCH_LIFT_Y = 26; // slight upward offset so your finger doesn't cover the center
+
+    hero.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      if (e.target.closest("a, button")) return;
+      const t = e.touches[0];
+      const rect = hero.getBoundingClientRect();
+      startX = t.clientX;
+      startY = t.clientY;
+      touchMode = "pending";
+
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (touchMode === "pending") {
+          touchMode = "loupe";
+          showAt(t.clientX - rect.left, t.clientY - rect.top - TOUCH_LIFT_Y, true);
+        }
+      }, 140);
+    }, { passive: true });
+
+    hero.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 1 || touchMode === "idle") return;
+      const t = e.touches[0];
+      const dx = Math.abs(t.clientX - startX);
+      const dy = Math.abs(t.clientY - startY);
+
+      if (touchMode === "pending") {
+        // Vertical swipe detected before hold -> let native scroll move the page down
+        if (dy > 10 && dy > dx * 1.25) {
+          clearTimeout(holdTimer);
+          touchMode = "scroll";
+          hide();
+          return;
+        }
+        // Horizontal drag -> engage clear box immediately
+        if (dx > 10 && dx >= dy) {
+          clearTimeout(holdTimer);
+          touchMode = "loupe";
+        }
+      }
+
+      if (touchMode === "loupe") {
+        e.preventDefault();
+        const rect = hero.getBoundingClientRect();
+        showAt(t.clientX - rect.left, t.clientY - rect.top - TOUCH_LIFT_Y, !active);
+      }
+    }, { passive: false });
+
+    const endTouch = () => {
+      clearTimeout(holdTimer);
+      if (touchMode === "loupe") hide();
+      touchMode = "idle";
+    };
+    hero.addEventListener("touchend", endTouch, { passive: true });
+    hero.addEventListener("touchcancel", endTouch, { passive: true });
+  })();
 
   /* ---------- Projects ---------- */
   // Reusable template for everything below the divider on every project.
@@ -143,18 +299,24 @@
         </div>
 
         <div class="project__card squircle">
-          <div class="project__meta">
-            ${logoHTML(p.logo, "sm")}
-            <div class="project__meta-text">
-              <p class="project__meta-line">
-                <span class="project__role">${esc(p.role)}</span>
-                <span class="project__dates">${esc(p.dates)}</span>
-              </p>
-              <p class="project__org">${esc(p.organization)}</p>
-            </div>
+          <div class="project__header">
+            <h3 class="project__name">${esc(p.name)}</h3>
+            <span class="project__dates">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              ${esc(p.dates)}
+            </span>
           </div>
 
-          <h3 class="project__name">${esc(p.name)}</h3>
+          <div class="project__meta">
+            ${logoHTML(p.logo, "sm")}
+            <p class="project__meta-line">
+              <span class="project__role">${esc(p.role)}</span><span class="project__sep" aria-hidden="true">·</span><span class="project__org">${esc(p.organization)}</span>
+            </p>
+          </div>
+
           <p class="project__desc">${esc(p.description)}</p>
           <ul class="skills" aria-label="Skills">
             ${p.skills.map((s) => `<li class="skill">${esc(s)}</li>`).join("")}

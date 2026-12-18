@@ -9,14 +9,14 @@
   <!-- Security: only this site's own scripts, styles, images and video may load;
        no plugins, no third-party frames, no forms, no <base> hijacking.
        (GitHub Pages can't send these as headers, so they're set here.) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="canonical" href="https://muhammadanaskamran.github.io/engineering-portfolio/">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/meta/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/meta/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png">
-  <meta name="theme-color" content="#F3F2EF">
+  <meta name="theme-color" content="#4875AA">
 
   <!-- Link previews (LinkedIn, WhatsApp, iMessage, X, ...) -->
   <meta property="og:type" content="website">
@@ -29,14 +29,136 @@
   <meta property="og:image:alt" content="Muhammad Anas Kamran, BEng (Hons) Electrical Engineering, PolyU, holding a custom control board">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/styles.css?v=40">
+  <link rel="stylesheet" href="css/styles.css?v=61">
 </head>
 <body>
+  <!-- SVG filter for pebbled wet/frosted glass micro-refraction -->
+  <svg class="hero-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="frosted-moisture-glass" x="-16%" y="-16%" width="132%" height="132%" color-interpolation-filters="sRGB">
+        <!-- Soft frosted diffusion behind the glass -->
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9.5" result="soft"/>
+        <!-- Fine pebbled moisture / condensation micro-grain -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.42 0.42" numOctaves="2" seed="11" result="droplets"/>
+        <!-- Micro-refraction through condensed glass -->
+        <feDisplacementMap in="soft" in2="droplets" scale="15" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+        <!-- Subtle wet-glass specular sheen & softness -->
+        <feGaussianBlur in="refracted" stdDeviation="0.5" result="silky"/>
+        <feComponentTransfer in="silky">
+          <feFuncR type="linear" slope="1.08" intercept="0.03"/>
+          <feFuncG type="linear" slope="1.08" intercept="0.03"/>
+          <feFuncB type="linear" slope="1.10" intercept="0.04"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Full-screen frosted glass opening hero -->
+  <section class="glass-hero" id="glass-hero" aria-label="Portfolio">
+    <!-- Top editorial header -->
+    <div class="glass-hero__topbar" aria-hidden="true">
+      <div class="glass-hero__meta">
+        <span>MUHAMMAD ANAS KAMRAN</span>
+        <span>BENG (HONS) ELECTRICAL ENGINEERING</span>
+      </div>
+    </div>
+
+    <!-- Layer 1: Full hardware collage seen through pebbled frosted wet glass -->
+    <div class="glass-hero__stage glass-hero__stage--frosted" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+
+    <!-- Layer 2: Fixed editorial clear windows (clipped sharp cutouts aligned 1:1 with Layer 1) -->
+    <div class="glass-hero__stage glass-hero__stage--clear clear-clip--1" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+    <div class="glass-hero__stage glass-hero__stage--clear clear-clip--2" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+    <div class="glass-hero__stage glass-hero__stage--clear clear-clip--3" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+    <div class="glass-hero__stage glass-hero__stage--clear clear-clip--4" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+
+    <!-- Layer 3: Interactive cursor-following clear window (desktop pointer) -->
+    <div class="glass-hero__stage glass-hero__stage--clear glass-hero__stage--cursor" id="hero-cursor-clear" aria-hidden="true">
+      <img class="hero-item hero-item--charger" src="assets/hero/hv-charger-box.png" alt="" decoding="async">
+      <img class="hero-item hero-item--arm" src="assets/hero/robotic-arm.png" alt="" decoding="async">
+      <img class="hero-item hero-item--rov" src="assets/hero/underwater-rov.png" alt="" decoding="async">
+      <img class="hero-item hero-item--pcb" src="assets/hero/gpu-cooling.png" alt="" decoding="async">
+      <img class="hero-item hero-item--ring" src="assets/hero/clp-robot.png" alt="" decoding="async">
+      <img class="hero-item hero-item--meter" src="assets/hero/power-monitor.png" alt="" decoding="async">
+    </div>
+
+    <!-- CAD selection-box frames with 8 white handles -->
+    <div class="clear-frame clear-frame--1" aria-hidden="true">
+      <i class="h h-tl"></i><i class="h h-tc"></i><i class="h h-tr"></i>
+      <i class="h h-ml"></i><i class="h h-mr"></i>
+      <i class="h h-bl"></i><i class="h h-bc"></i><i class="h h-br"></i>
+    </div>
+    <div class="clear-frame clear-frame--2" aria-hidden="true">
+      <i class="h h-tl"></i><i class="h h-tc"></i><i class="h h-tr"></i>
+      <i class="h h-ml"></i><i class="h h-mr"></i>
+      <i class="h h-bl"></i><i class="h h-bc"></i><i class="h h-br"></i>
+    </div>
+    <div class="clear-frame clear-frame--3" aria-hidden="true">
+      <i class="h h-tl"></i><i class="h h-tc"></i><i class="h h-tr"></i>
+      <i class="h h-ml"></i><i class="h h-mr"></i>
+      <i class="h h-bl"></i><i class="h h-bc"></i><i class="h h-br"></i>
+    </div>
+    <div class="clear-frame clear-frame--4" aria-hidden="true">
+      <i class="h h-tl"></i><i class="h h-tc"></i><i class="h h-tr"></i>
+      <i class="h h-ml"></i><i class="h h-mr"></i>
+      <i class="h h-bl"></i><i class="h h-bc"></i><i class="h h-br"></i>
+    </div>
+    <div class="clear-frame clear-frame--cursor" id="hero-cursor-frame" aria-hidden="true">
+      <i class="h h-tl"></i><i class="h h-tc"></i><i class="h h-tr"></i>
+      <i class="h h-ml"></i><i class="h h-mr"></i>
+      <i class="h h-bl"></i><i class="h h-bc"></i><i class="h h-br"></i>
+    </div>
+
+    <!-- Centerpiece title -->
+    <h1 class="glass-hero__title">Portfolio</h1>
+
+    <!-- Scroll cue into main portfolio -->
+    <a class="glass-hero__cue" href="#intro">
+      <span>Scroll to explore</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg>
+    </a>
+  </section>
+
   <main class="page">
     <section class="intro reveal" id="intro" aria-label="Introduction">
       <!-- Shown only if JavaScript is blocked; replaced by the full intro otherwise -->
       <noscript>
-        <h1 class="intro__name">Muhammad Anas Kamran</h1>
+        <h2 class="intro__name">Muhammad Anas Kamran</h2>
         <p class="intro__headline">BEng (Hons) Electrical Engineering · The Hong Kong Polytechnic University</p>
         <p class="intro__headline">This portfolio needs JavaScript to show its projects. You can still reach me on
           <a href="https://www.linkedin.com/in/muhammad-anas-kamran" rel="noopener noreferrer">LinkedIn</a>.</p>
@@ -56,6 +178,6 @@
   </footer>
 
   <script src="content.js?v=40"></script>
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=56"></script></script>
 </body>
 </html>

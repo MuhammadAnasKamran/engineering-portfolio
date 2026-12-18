@@ -1,30 +1,32 @@
 /* ---------- Design tokens ---------- */
 :root {
   --card-pad-x: 40px;
-  --bg: #F3F2EF;
+  --bg: #4470A5;
   --surface: #FFFFFF;
   --surface-muted: #F7F6F3;
   --text: #191919;
   --text-secondary: #555555;
   --text-tertiary: #767676;
-  --border: rgba(25, 25, 25, 0.08);
+  --border: rgba(20, 40, 70, 0.09);
   --accent: #0A66C2;
-  --outcome-bg: #1F1F1F;     /* ink accent: read-more chevron + video play CTA */
-  --spine: rgba(25, 25, 25, 0.30);  /* vertical spine behind Read more sections */
+  --outcome-bg: #1B3252;     /* slate-navy accent: read-more chevron + video play CTA */
+  --spine: rgba(27, 50, 82, 0.28);  /* vertical spine behind Read more sections */
 
   /* One corner radius for every card, image and logo */
   --radius: 24px;
   --radius-pill: 999px;
 
-  /* Background grid + selection */
+  /* Background cutting-mat / blueprint grid + selection */
   --grid: 22px;
-  --grid-dot: rgba(25, 25, 25, 0.11);
-  --selection-bg: #2B2B2B;
-  --heading-mark: #ECE9E2;  /* soft warm grey behind section headings */
+  --grid-major: 110px;
+  --grid-line: rgba(235, 245, 255, 0.13);
+  --grid-line-major: rgba(242, 249, 255, 0.26);
+  --selection-bg: #1B3252;
+  --heading-mark: #EEF4FA;  /* cool slate-blue tint for skill & date pills */
 
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --shadow: 0 1px 2px rgba(25, 25, 25, 0.04), 0 8px 24px rgba(25, 25, 25, 0.06);
+  --shadow: 0 2px 6px rgba(16, 38, 72, 0.16), 0 14px 36px rgba(16, 38, 72, 0.22);
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   --page-width: 1120px;
   --gutter: 24px;
@@ -59,20 +61,59 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Backdrop: a soft dot grid on cream, like an engineering notebook. Dots only
-   (no major lines) so it stays quiet behind the cards. It sits on a fixed
-   layer so it costs nothing while scrolling, and fades out toward the edges. */
+/* Backdrop: sunlit slate-blue blueprint surface (body::before) layered under a
+   crisp cutting-mat square grid with major/minor lines (body::after). Fixed
+   layers so scrolling stays smooth and zero-cost. */
 body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    /* Soft dappled cool sunlight blooms */
+    radial-gradient(ellipse 62% 40% at 58% 22%, rgba(146, 194, 242, 0.50) 0%, rgba(102, 152, 208, 0.20) 46%, transparent 74%),
+    radial-gradient(ellipse 56% 36% at 22% 62%, rgba(138, 186, 236, 0.44) 0%, rgba(92, 142, 198, 0.18) 48%, transparent 76%),
+    radial-gradient(ellipse 50% 34% at 78% 76%, rgba(132, 180, 232, 0.36) 0%, transparent 70%),
+    /* Diagonal sunlight & shadow bands sweeping upper-left to lower-right */
+    linear-gradient(
+      132deg,
+      rgba(34, 64, 106, 0.62) 0%,
+      rgba(52, 92, 144, 0.22) 14%,
+      rgba(128, 178, 228, 0.44) 25%,
+      rgba(156, 202, 246, 0.32) 30%,
+      rgba(38, 70, 114, 0.56) 44%,
+      rgba(32, 60, 100, 0.62) 52%,
+      rgba(124, 174, 224, 0.42) 64%,
+      rgba(150, 196, 242, 0.28) 69%,
+      rgba(38, 70, 114, 0.54) 81%,
+      rgba(116, 166, 218, 0.36) 93%,
+      rgba(32, 60, 100, 0.58) 100%
+    ),
+    /* Cohesive slate-blue base matching the glass hero */
+    linear-gradient(155deg, #5280B6 0%, #4470A5 50%, #3B659A 100%);
+}
+
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(circle, var(--grid-dot) 0.9px, transparent 1.3px);
-  background-size: var(--grid) var(--grid);
-  background-position: calc(var(--grid) / -2) calc(var(--grid) / -2);
-  -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 30%, #000 40%, transparent 100%);
-          mask-image: radial-gradient(ellipse 120% 90% at 50% 30%, #000 40%, transparent 100%);
+  background-image:
+    /* Major cutting-mat grid lines (every 5 squares) */
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+    /* Minor cutting-mat grid lines */
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid) var(--grid),
+    var(--grid) var(--grid);
+  background-position: -1px -1px;
 }
 
 /* Custom cursor: rounded black arrow with a white rim (assets/cursor/ — source drawing in tools/cursor.svg).
@@ -129,6 +170,304 @@ img { display: block; max-width: 100%; }
 
 .squircle { border-radius: var(--radius); }
 
+/* ---------- Frosted wet-glass opening hero ---------- */
+.hero-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Muted slate-blue glass surface that dissolves smoothly into the blueprint grid below */
+  background:
+    linear-gradient(to bottom, #4673A9 0%, #4470A5 82%, rgba(68, 112, 165, 0) 100%);
+}
+
+/* Soft misty condensation vignette along the top & sides (open at bottom for seamless flow) */
+.glass-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 42%, rgba(128, 174, 224, 0.16) 0%, transparent 68%),
+    linear-gradient(to bottom, rgba(32, 62, 104, 0.24) 0%, transparent 18%, transparent 84%, transparent 100%);
+}
+
+.glass-hero__topbar {
+  position: absolute;
+  top: 24px;
+  left: clamp(20px, 4vw, 48px);
+  right: clamp(20px, 4vw, 48px);
+  z-index: 6;
+  display: flex;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.glass-hero__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+}
+
+/* Synchronized hardware cutout layers: frosted full scene + sharp clipped windows */
+.glass-hero__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glass-hero__stage--frosted {
+  z-index: 1;
+  filter: url(#frosted-moisture-glass);
+  will-change: filter;
+  /* Softly dissolve near the bottom edge so frosted cutouts never hard-clip */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
+}
+
+.glass-hero__stage--clear {
+  z-index: 2;
+}
+
+.glass-hero__stage--cursor {
+  z-index: 3;
+  clip-path: inset(100% 100% 100% 100%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.glass-hero__stage--cursor.is-active {
+  opacity: 1;
+}
+
+/* 6 background-removed hardware cutouts positioned identically across all layers */
+.hero-item {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 28px rgba(18, 38, 68, 0.28));
+}
+
+.hero-item--charger {
+  left: 4%;
+  top: 12%;
+  width: clamp(210px, 26vw, 370px);
+  transform: rotate(-6deg);
+}
+
+.hero-item--arm {
+  right: 4%;
+  top: 12%;
+  width: clamp(190px, 24vw, 340px);
+  transform: rotate(5deg);
+}
+
+.hero-item--rov {
+  left: -3%;
+  top: 52%;
+  width: clamp(230px, 29vw, 410px);
+  transform: rotate(7deg);
+}
+
+.hero-item--pcb {
+  left: 56%;
+  top: 52%;
+  width: clamp(175px, 21vw, 305px);
+  transform: rotate(-9deg);
+}
+
+/* 100% behind frosted glass (no static clear square) for depth & breathing room */
+.hero-item--ring {
+  left: 43%;
+  top: 8%;
+  width: clamp(160px, 19vw, 265px);
+  opacity: 0.92;
+  transform: rotate(-4deg);
+}
+
+.hero-item--meter {
+  left: 26%;
+  top: 64%;
+  width: clamp(165px, 20vw, 275px);
+  opacity: 0.94;
+  transform: rotate(10deg);
+}
+
+/* Editorial clear windows: exact clip-path coordinates matched 1:1 with .clear-frame--*
+   clip-path: inset(top right bottom left) where right = 100 - (left + width), bottom = 100 - (top + height) */
+.clear-clip--1 { clip-path: inset(12% 68% 65% 15%); }
+.clear-frame--1 { top: 12%; left: 15%; width: 17%; height: 23%; }
+
+.clear-clip--2 { clip-path: inset(14% 10% 64% 72%); }
+.clear-frame--2 { top: 14%; left: 72%; width: 18%; height: 22%; }
+
+.clear-clip--3 { clip-path: inset(51% 80% 27% 4%); }
+.clear-frame--3 { top: 51%; left: 4%; width: 16%; height: 22%; }
+
+.clear-clip--4 { clip-path: inset(58% 18% 16% 56%); }
+.clear-frame--4 { top: 58%; left: 56%; width: 26%; height: 26%; }
+
+/* CAD / Illustrator selection box border + 8 crisp white handles */
+.clear-frame {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(185, 218, 250, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: 0 0 0 1px rgba(25, 50, 88, 0.14);
+}
+
+.clear-frame--cursor {
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 176px;
+  height: 140px;
+  opacity: 0;
+  border-color: rgba(255, 255, 255, 0.95);
+  transition: opacity 220ms ease;
+  will-change: transform;
+}
+.clear-frame--cursor.is-active {
+  opacity: 1;
+}
+
+.clear-frame .h {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #FFFFFF;
+  border-radius: 1px;
+  box-shadow: 0 0 2px rgba(20, 40, 70, 0.45);
+}
+.clear-frame .h-tl { top: -3px; left: -3px; }
+.clear-frame .h-tc { top: -3px; left: 50%; transform: translateX(-50%); }
+.clear-frame .h-tr { top: -3px; right: -3px; }
+.clear-frame .h-ml { top: 50%; left: -3px; transform: translateY(-50%); }
+.clear-frame .h-mr { top: 50%; right: -3px; transform: translateY(-50%); }
+.clear-frame .h-bl { bottom: -3px; left: -3px; }
+.clear-frame .h-bc { bottom: -3px; left: 50%; transform: translateX(-50%); }
+.clear-frame .h-br { bottom: -3px; right: -3px; }
+
+/* Centerpiece "Portfolio" heading */
+.glass-hero__title {
+  position: relative;
+  z-index: 6;
+  margin: 0;
+  font-size: clamp(4.2rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #FFFFFF;
+  text-shadow:
+    0 2px 10px rgba(20, 44, 78, 0.28),
+    0 14px 40px rgba(18, 38, 68, 0.34);
+  user-select: none;
+}
+
+/* Scroll cue at bottom of glass hero */
+.glass-hero__cue {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.glass-hero__cue:hover { color: #FFFFFF; }
+.glass-hero__cue:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 6px; border-radius: 6px; }
+.glass-hero__cue svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: glass-cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes glass-cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+
+#intro { scroll-margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-hero__cue svg { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .glass-hero__topbar {
+    top: 18px;
+    left: 16px;
+    right: 16px;
+  }
+  .glass-hero__meta { font-size: 9px; letter-spacing: 0.06em; line-height: 1.4; }
+
+  /* Center "Portfolio" exactly halfway between the top boxes (end 35%) and bottom boxes (start 57%) */
+  .glass-hero__title {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(3.6rem, 16.5vw, 5rem);
+  }
+
+  /* Portrait phone composition: zero overlap between any cutouts */
+  .hero-item--charger { left: -4%; top: 14%; width: 48vw; transform: rotate(-5deg); }
+  .hero-item--arm     { right: -2%; top: 16%; width: 45vw; transform: rotate(5deg); }
+  .hero-item--rov     { left: -4%; top: 57%; width: 48vw; transform: rotate(6deg); }
+  .hero-item--pcb     { left: 52%; top: 58%; width: 44vw; transform: rotate(-8deg); }
+  /* Frosted-only atmospheric pieces tucked cleanly in the lower-left gap (zero overlap with top boxes) */
+  .hero-item--ring    { display: none; }
+  .hero-item--meter   { left: 10%; top: 75%; width: 32vw; transform: rotate(10deg); opacity: 0.9; }
+
+  /* Tight horizontal/square clear boxes matched to portrait aspect ratio (top band: 15%–35%, bottom band: 57%–81%) */
+  .clear-clip--1 { clip-path: inset(15% 53% 68% 12%); }
+  .clear-frame--1 { top: 15%; left: 12%; width: 35%; height: 17%; }
+
+  .clear-clip--2 { clip-path: inset(18% 6% 65% 58%); }
+  .clear-frame--2 { top: 18%; left: 58%; width: 36%; height: 17%; }
+
+  .clear-clip--3 { clip-path: inset(57% 59% 28% 5%); }
+  .clear-frame--3 { top: 57%; left: 5%; width: 36%; height: 15%; }
+
+  .clear-clip--4 { clip-path: inset(62% 7% 17% 50%); }
+  .clear-frame--4 { top: 62%; left: 50%; width: 43%; height: 21%; }
+
+  .clear-frame--cursor {
+    width: 148px;
+    height: 118px;
+  }
+}
+
 
 /* ---------- Logo placeholders ---------- */
 .logo {
@@ -168,7 +507,17 @@ img { display: block; max-width: 100%; }
    narrow screens, where the text wraps onto many lines, the text keeps the
    width instead of the logo. Capping both sides keeps the tile square. */
 .logo--lg { width: 64px; font-size: 15px; max-width: 72px; max-height: 72px; }
-.logo--sm { width: 56px; min-width: 52px; min-height: 52px; max-width: 56px; max-height: 56px; } /* consistent card to card */
+.logo--sm {
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+  border-radius: 9px;
+}
+.logo--sm img { padding: 12%; }
 
 /* ---------- Intro ---------- */
 .intro {
@@ -234,6 +583,8 @@ img { display: block; max-width: 100%; }
   font-size: clamp(32px, 4.5vw, 44px);
   font-weight: 800;
   letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(18, 42, 78, 0.32);
 }
 
 .project {
@@ -340,7 +691,7 @@ img { display: block; max-width: 100%; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb:hover { opacity: 0.85; }
 .thumb:active { transform: scale(0.95); }
-.thumb[aria-pressed="true"] { opacity: 1; border-color: var(--text); }
+.thumb[aria-pressed="true"] { opacity: 1; border-color: #FFFFFF; box-shadow: 0 2px 10px rgba(16, 38, 72, 0.35); }
 .thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .media-placeholder {
@@ -356,64 +707,90 @@ img { display: block; max-width: 100%; }
 .media-placeholder svg { width: 40px; height: 40px; stroke: currentColor; opacity: 0.7; }
 
 .project__card {
-  --footer-space: 20px; /* space above and below the Read more row */
-  --card-pad-x: 40px;
+  --footer-space: 18px; /* space above and below the Read more row */
+  --card-pad-x: 34px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  padding: 40px var(--card-pad-x) var(--footer-space);
+  padding: 32px var(--card-pad-x) var(--footer-space);
 }
 
+/* Level 1: Project name + cool slate-blue date pill */
+.project__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.project__name {
+  font-size: clamp(24px, 2.5vw, 28px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #141B24;
+}
+.project__dates {
+  flex: none;
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5A6B80;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.project__dates svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #4670A3;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Level 2: Compact logo + role · organization line */
 .project__meta {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-/* Line 1: role (bold) left, date right-aligned. If they don't fit on one line
-   (narrow screens), the date wraps underneath instead of overlapping. */
-.project__meta-text { flex: 1; min-width: 0; }
-.project__meta-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: 12px;
-}
-.project__role { font-size: 15px; font-weight: 600; line-height: 1.35; }
-.project__org  { font-size: 14px; color: var(--text-secondary); line-height: 1.4; }
-.project__dates { font-size: 13px; line-height: 1.35; color: var(--text-tertiary); white-space: nowrap; }
-
-/* Level 1: Project name */
-.project__name {
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-/* Level 2: Description */
-.project__desc {
+  gap: 11px;
   margin-top: 12px;
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--text-secondary);
+}
+.project__meta-line {
+  font-size: 14px;
+  line-height: 1.38;
+  color: #5A6778;
+}
+.project__role { font-weight: 600; color: #1D2733; }
+.project__sep  { margin: 0 6px; opacity: 0.55; }
+.project__org  { color: #5A6778; }
+
+/* Level 3: Calm, scannable description */
+.project__desc {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #425062;
 }
 
-/* Level 4: Skills (pills) */
+/* Level 4: Cool blueprint-tinted skill pills */
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 24px 0 0;
+  gap: 7px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 .skill {
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--heading-mark); /* same warm grey as the section headings */
-  color: var(--text);
-  font-size: 13px;
+  background: var(--heading-mark);
+  color: #2B4E78;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -462,16 +839,16 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  margin-top: 24px;
+  margin-top: 22px;
   /* footer rhythm: same space above (here) and below (card bottom padding) */
   padding: var(--footer-space) 0 0;
   border: 0;
-  border-top: 1px solid var(--heading-mark);
+  border-top: 1px solid var(--border);
   border-radius: 0;
   background: none;
-  color: var(--text);
+  color: #1D2733;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-align: left;
 }
@@ -486,7 +863,7 @@ img { display: block; max-width: 100%; }
   color: #FFFFFF;
   transition: transform 300ms var(--ease-premium), background-color 200ms ease;
 }
-.read-more:hover .read-more__icon { transform: scale(1.08); background: #000000; }
+.read-more:hover .read-more__icon { transform: scale(1.08); background: #10243E; }
 .read-more:active .read-more__icon { transform: scale(0.94); }
 .read-more:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 6px; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -500,12 +877,12 @@ img { display: block; max-width: 100%; }
 
 .project__body {
   position: relative;
-  padding-left: 26px; /* room for the spine + its section dots */
-  margin-top: 32px;
-  padding-top: 32px;
+  padding-left: 24px; /* room for the spine + its section dots */
+  margin-top: 24px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
   display: grid;
-  gap: 28px;
+  gap: 22px;
 }
 /* Continuous spine: one fading line runs down the left of the whole section,
    dissolving at both ends so it reads as a line that continues beyond. */
@@ -521,42 +898,48 @@ img { display: block; max-width: 100%; }
 }
 
 /* Detail sections: one shared anatomy (label -> optional title -> body) */
-/* Section headings share the decision-title style: bold, body size, sentence case */
+/* Scaled proportionally below the 16px card summary for crisp readability */
 .block__label,
 .insight__title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: normal;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   text-transform: none;
-  color: var(--text);
+  color: #1D2733;
 }
-.block__label { position: relative; margin: 0 0 6px; font-size: 18px; line-height: 1.4; } /* one step above the 16px decision titles */
-/* Solid ink dot where each section meets the spine. Its 6px dot centres on the
-   2px spine (26px padding − 22px offset + 3px half-width = the spine's centre). */
+.block__label {
+  position: relative;
+  margin: 0 0 5px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #141B24;
+}
+/* Solid slate-navy dot where each section meets the spine (24px padding - 20px offset + 3px half-width = 7px spine centre). */
 .block__label::before {
   content: "";
   position: absolute;
-  left: -22px;
-  top: 0.58em;
+  left: -20px;
+  top: 0.56em;
   width: 6px;
   height: 6px;
   margin-top: -3px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--outcome-bg);
 }
 /* Decisions sit flush under their KEY INSIGHT(S) label: bold body-size lead-ins,
    no extra rule or indent, so they read as part of the one spine. */
 .insights {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
-.insight__title { margin-bottom: 4px; }
+.insight__title { margin-bottom: 3px; }
 .block__body {
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.6;
-  color: #333333;
+  line-height: 1.62;
+  color: #425062;
 }
 
 /* Spotlight: a JS-driven highlight (main.js) keeps the section under the cursor
@@ -667,7 +1050,7 @@ html.dialog-open { overflow: hidden; }
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 32px var(--gutter) 56px;
-  color: var(--text-tertiary);
+  color: rgba(238, 246, 255, 0.82);
   font-size: 14px;
 }
 
@@ -759,6 +1142,8 @@ html.dialog-open { overflow: hidden; }
      the WIDTH to keep the ratio, leaving a blank strip beside portrait photos */
   .project .media-frame { width: 100%; max-height: 400px; }
   .project__media .thumbs { margin: 0; padding: 12px var(--card-pad-x) 0; }
+  /* On mobile, thumbs sit inside the white card so use a crisp slate-navy active ring */
+  .thumb[aria-pressed="true"] { border-color: var(--outcome-bg); box-shadow: none; }
   .project__card,
   .project__card.squircle {
     border-radius: 0;
@@ -768,27 +1153,75 @@ html.dialog-open { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  /* Phones: one consistent stack for every card, left-aligned:
-     role, then date, then organisation. */
-  .project__meta-line { flex-direction: column; align-items: flex-start; }
-  :root { --gutter: 16px; }
-  .page { padding-top: 24px; }
-  .intro { padding: 28px 24px; gap: 24px; }
-  .intro__edu { padding-top: 24px; gap: 16px; }
+  .project__header { flex-wrap: wrap; gap: 6px 12px; }
+  .project__dates { margin-top: 2px; }
+  .project__meta-line { display: flex; flex-direction: column; gap: 1px; }
+  .project__sep { display: none; }
+  :root { --gutter: 14px; }
+  .page { padding-top: 18px; }
+
+  /* Balanced mobile Intro card aligned with the project card type scale */
+  .intro {
+    padding: 24px 22px;
+    gap: 18px;
+    border-radius: 22px;
+  }
+  .intro__name {
+    font-size: clamp(24px, 6.6vw, 27px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .intro__edu {
+    padding-top: 16px;
+    gap: 14px;
+    align-items: center;
+  }
+  .logo--lg {
+    align-self: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    max-width: 48px;
+    max-height: 48px;
+    border-radius: 12px;
+  }
+  .intro__edu-name { font-size: 15.5px; line-height: 1.3; }
+  .intro__edu-dept { font-size: 14px; line-height: 1.4; margin-top: 2px; }
+  .intro__edu-loc  { font-size: 13px; line-height: 1.4; }
+  .intro__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .intro__actions .button {
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .intro__actions .button svg,
+  .intro__actions .button__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .section-head { margin: 44px 0 20px; }
+  .section-head h2 { font-size: 26px; }
+
   .project { --card-pad-x: 22px; }
   .video-cta { left: 12px; bottom: 12px; font-size: 13px; }
   .project__card { --footer-space: 16px; --card-pad-x: 22px; padding: 24px var(--card-pad-x) var(--footer-space); }
-  .logo--lg { max-width: 56px; max-height: 56px; }
-  .logo--sm { max-width: 52px; max-height: 52px; }
-  .project__desc { font-size: 17px; }
-  .section-head { margin: 64px 0 28px; }
+  .project__desc { font-size: 15.5px; }
 }
 
 /* ---------- Print / save as PDF ---------- */
 /* Everything visible and expanded: no fade-in states, all "Read more"
    sections open, no interactive chrome. */
 @media print {
-  body::before { display: none; }
+  body { background: #FFFFFF; }
+  body::before, body::after, .glass-hero, .hero-svg-defs { display: none; }
+  .section-head h2 { color: var(--text); text-shadow: none; }
   .js .reveal,
   .js .project.reveal .project__media,
   .js .project.reveal .project__card { opacity: 1 !important; transform: none !important; }

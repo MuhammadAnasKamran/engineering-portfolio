@@ -374,7 +374,7 @@ img { display: block; max-width: 100%; }
   font-size: clamp(3.8rem, min(11.5vw, 15vh), 9.5rem);
   font-weight: 800;
   line-height: 0.94;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   color: #FFFFFF;
   text-shadow:
     0 2px 10px rgba(20, 44, 78, 0.28),

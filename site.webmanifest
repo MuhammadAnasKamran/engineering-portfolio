@@ -1,0 +1,21 @@
+{
+  "name": "Muhammad Anas Kamran · Engineering Portfolio",
+  "short_name": "Anas Portfolio",
+  "start_url": "/engineering-portfolio/",
+  "scope": "/engineering-portfolio/",
+  "display": "standalone",
+  "theme_color": "#4875AA",
+  "background_color": "#4470A5",
+  "icons": [
+    {
+      "src": "assets/meta/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/meta/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

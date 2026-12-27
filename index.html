@@ -29,11 +29,11 @@
   <meta property="og:image:alt" content="Muhammad Anas Kamran, BEng (Hons) Electrical Engineering, PolyU, holding a custom control board">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/styles.css?v=66">
+  <link rel="stylesheet" href="css/styles.css?v=67">
 </head>
 <body>
   <!-- SVG filter for pebbled wet/frosted glass micro-refraction -->
-  <svg class="hero-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+  <svg class="hero-svg-defs" aria-hidden="true" width="0" height="0">
     <defs>
       <filter id="frosted-moisture-glass" x="-16%" y="-16%" width="132%" height="132%" color-interpolation-filters="sRGB">
         <!-- Soft frosted diffusion behind the glass -->
@@ -148,7 +148,7 @@
     </div>
 
     <!-- Centerpiece title -->
-    <h1 class="glass-hero__title">Portfolio</h1>
+    <h1 class="glass-hero__title"><span class="sr-only">Muhammad Anas Kamran — </span>Portfolio</h1>
 
     <!-- Scroll cue into main portfolio -->
     <a class="glass-hero__cue" href="#intro">
@@ -159,20 +159,51 @@
 
   <main class="page">
     <section class="intro reveal" id="intro" aria-label="Introduction">
-      <!-- Shown only if JavaScript is blocked; replaced by the full intro otherwise -->
-      <noscript>
+      <!-- Static fallback for crawlers and browsers without JavaScript; replaced by main.js when JS runs -->
+      <div>
         <h2 class="intro__name">Muhammad Anas Kamran</h2>
-        <p class="intro__headline">BEng (Hons) Electrical Engineering · The Hong Kong Polytechnic University</p>
-        <p class="intro__headline">This portfolio needs JavaScript to show its projects. You can still reach me on
-          <a href="https://www.linkedin.com/in/muhammad-anas-kamran" rel="noopener noreferrer">LinkedIn</a>.</p>
-      </noscript>
+        <p class="intro__headline">BEng (Hons) Electrical Engineering · The Hong Kong Polytechnic University, Hong Kong</p>
+      </div>
+      <div class="intro__actions">
+        <a class="button button--linkedin" href="https://www.linkedin.com/in/muhammad-anas-kamran" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </section>
 
     <section class="projects" aria-labelledby="projects-title">
       <header class="section-head reveal">
         <h2 id="projects-title">Projects</h2>
       </header>
-      <div id="project-list"></div>
+      <div id="project-list">
+        <!-- Static fallback for crawlers and browsers without JavaScript; replaced by main.js when JS runs -->
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">HV Charger Box</h3>
+          <p class="project__desc">A mains-powered 400 V battery-pack charger designed, built and tested for PolyU's Formula Student electric race car.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">Control Board for GPU Immersion Cooling</h3>
+          <p class="project__desc">A 4-layer ESP32-S3 board to run, monitor and protect a single-GPU immersion cooling rig.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">AI Drawing Tool for 2D CAD Diagrams</h3>
+          <p class="project__desc">A pipeline that turns an electrical part number into a standards-compliant 2D engineering drawing.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">CLP Generator Inspection Robot</h3>
+          <p class="project__desc">A ring-shaped robot that clamps around a power-station generator to check it for current leakage.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">Underwater Robot (ROV)</h3>
+          <p class="project__desc">A small underwater robot built for the EEE Mini ROV Contest, placing 4th overall.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">Power Monitor for a 3-Phase Generator</h3>
+          <p class="project__desc">An Arduino-based monitoring circuit designed to measure voltage, current and power for a team-built three-phase axial-flux generator.</p>
+        </article>
+        <article class="project__card squircle fallback-project">
+          <h3 class="project__name">Robotic Arm Design (CAD)</h3>
+          <p class="project__desc">A six-joint pick-and-place arm designed and motion-tested in SOLIDWORKS.</p>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -181,6 +212,6 @@
   </footer>
 
   <script src="content.js?v=40"></script>
-  <script src="js/main.js?v=56"></script></script>
+  <script src="js/main.js?v=56"></script>
 </body>
 </html>

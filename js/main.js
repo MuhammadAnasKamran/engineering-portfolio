@@ -461,6 +461,8 @@
   document.body.appendChild(dialog);
   const dialogFrame = dialog.querySelector(".video-dialog__frame");
 
+  let lastVideoTrigger = null;
+
   // Stop and remove the player immediately (not only when the async "close"
   // event arrives), so nothing keeps playing in the background.
   const stopVideo = () => {
@@ -468,6 +470,11 @@
     if (v) v.pause();
     dialogFrame.innerHTML = "";
     document.documentElement.classList.remove("dialog-open"); // let the page scroll again
+    if (lastVideoTrigger && lastVideoTrigger.isConnected) {
+      const trigger = lastVideoTrigger;
+      lastVideoTrigger = null;
+      requestAnimationFrame(() => trigger.focus());
+    }
   };
   const closeVideo = () => { stopVideo(); dialog.close(); };
   dialog.addEventListener("cancel", stopVideo); // Esc key
@@ -478,6 +485,7 @@
   document.getElementById("project-list").addEventListener("click", (e) => {
     const poster = e.target.closest(".video-poster");
     if (!poster) return;
+    lastVideoTrigger = poster;
     const [w, h] = poster.dataset.aspect.split("/").map(Number);
     dialogFrame.style.aspectRatio = `${w} / ${h}`;
     // Fit both width and height of the window so the whole video is always

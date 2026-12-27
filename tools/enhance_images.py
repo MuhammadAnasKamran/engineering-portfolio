@@ -1,7 +1,15 @@
-"""Enhance project photos for the portfolio.
+"""Enhance project photos for the portfolio and generate responsive WebP sizes.
 
-Reads originals from source-images/ (gitignored) and writes web-ready JPEGs to
-assets/projects/. Re-run any time:  python3 tools/enhance_images.py
+Reads originals from source-images/ (gitignored) and writes web-ready WebPs to
+assets/projects/ in three sizes per photo:
+  - <name>.webp        1400 px long edge (desktop / Retina)
+  - <name>-800.webp     800 px long edge (phones & smaller screens via srcset)
+  - <name>-thumb.webp   160 px long edge (64 px thumbnail buttons)
+
+Also generates -800 and -thumb variants for any already-processed WebPs in
+assets/projects/ that do not have an original in source-images/.
+
+Re-run any time:  python3 tools/enhance_images.py
 
 Pipeline (per photo, settings in PHOTOS below):
   1. light denoise        - soften phone noise / JPEG blocking before upscaling
@@ -23,8 +31,11 @@ SRC = ROOT / "source-images"
 OUT = ROOT / "assets" / "projects"
 
 # Photo frames are ~433 CSS px wide on desktop (~866 device px on Retina) and
-# full-width (~343-800 px) on phones, so 1400 px on the long edge covers both.
+# full-width (~343-800 px) on phones, so 1400 px covers desktop Retina, 800 px
+# covers phones, and 160 px covers the 64 px thumbnail buttons (2.5x Retina).
 TARGET_LONG_EDGE = 1400
+MOBILE_LONG_EDGE = 800
+THUMB_LONG_EDGE = 160
 
 DEFAULTS = dict(denoise=0.5, wb=0.5, contrast=1.10, saturation=0.94,
                 warmth=0.012, vignette=0.10, sharpen=90)
@@ -112,10 +123,30 @@ def vignette(a, amount):
     return a * falloff[..., None]
 
 
-def upscale(img):
-    scale = TARGET_LONG_EDGE / max(img.size)  # up for small photos, down for large ones
+def resize_long_edge(img, target):
+    scale = target / max(img.size)
     size = (round(img.width * scale), round(img.height * scale))
     return img.resize(size, Image.LANCZOS)
+
+
+def upscale(img):
+    return resize_long_edge(img, TARGET_LONG_EDGE)
+
+
+def save_variants(img, stem):
+    """Save 1400 px full image, 800 px mobile image, and 160 px thumbnail."""
+    out_full = OUT / f"{stem}.webp"
+    # WebP is ~40-50% smaller than JPEG at the same visual quality; metadata not copied
+    img.save(out_full, "WEBP", quality=82, method=6)
+
+    out_800 = OUT / f"{stem}-800.webp"
+    img_800 = resize_long_edge(img, MOBILE_LONG_EDGE) if max(img.size) > MOBILE_LONG_EDGE else img
+    img_800.save(out_800, "WEBP", quality=80, method=6)
+
+    out_thumb = OUT / f"{stem}-thumb.webp"
+    img_thumb = resize_long_edge(img, THUMB_LONG_EDGE)
+    img_thumb.save(out_thumb, "WEBP", quality=78, method=6)
+    return out_full, out_800, out_thumb
 
 
 def process(path):
@@ -144,14 +175,33 @@ def process(path):
         img = img.filter(ImageFilter.UnsharpMask(radius=1.8, percent=cfg["sharpen"], threshold=2))
         img = to_image(vignette(to_float(img), cfg["vignette"]))
 
-    out = OUT / f"{stem}.webp"
-    # WebP is ~40-50% smaller than JPEG at the same visual quality; metadata not copied
-    img.save(out, "WEBP", quality=82, method=6)
-    return out, img.size
+    out_full, _, _ = save_variants(img, stem)
+    return out_full, img.size
+
+
+def generate_missing_variants():
+    """Ensure every full-size WebP in assets/projects/ also has -800 and -thumb."""
+    for p in sorted(OUT.glob("*.webp")):
+        if p.stem.endswith(("-800", "-thumb")):
+            continue
+        out_800 = OUT / f"{p.stem}-800.webp"
+        out_thumb = OUT / f"{p.stem}-thumb.webp"
+        if out_800.exists() and out_thumb.exists():
+            continue
+        with Image.open(p) as im:
+            im = im.convert("RGB")
+            if not out_800.exists():
+                img_800 = resize_long_edge(im, MOBILE_LONG_EDGE) if max(im.size) > MOBILE_LONG_EDGE else im
+                img_800.save(out_800, "WEBP", quality=80, method=6)
+            if not out_thumb.exists():
+                resize_long_edge(im, THUMB_LONG_EDGE).save(out_thumb, "WEBP", quality=78, method=6)
+            print(f"Generated variants for {p.name}")
 
 
 if __name__ == "__main__":
-    for src in sorted(SRC.iterdir()):
-        if src.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
-            out, size = process(src)
-            print(f"{src.name:34s} -> {out.relative_to(ROOT)}  {size[0]}x{size[1]}")
+    if SRC.exists():
+        for src in sorted(SRC.iterdir()):
+            if src.is_file() and src.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                out, size = process(src)
+                print(f"{src.name:34s} -> {out.relative_to(ROOT)}  {size[0]}x{size[1]}")
+    generate_missing_variants()

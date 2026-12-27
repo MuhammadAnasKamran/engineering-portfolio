@@ -22,8 +22,9 @@ assets/
   cursor/             Custom cursor (1x + 2x)
   meta/               Favicons and the link-preview image (share.jpg)
 tools/
-  enhance_images.py   Re-creates the web photos from your originals
-  cursor.svg          Source drawing of the cursor
+  enhance_images.py        Re-creates the web photos (1400 px, 800 px, 160 px thumbs)
+  generate_frosted_hero.py Re-creates the pre-frosted hero cutouts
+  cursor.svg               Source drawing of the cursor
 source-images/        Your original photos and video (local only, not uploaded)
   comparisons/        Before/after sheets from the photo enhancement
 notes/                Your original project-bank document (local only)
@@ -54,13 +55,18 @@ Edit `content.js`. Each project has the same fields:
 ### Add or replace a photo
 1. Put the original in `source-images/`, named after the project id, e.g.
    `gpu-immersion-cooling.jpg` (use `-1`, `-2` for several photos).
-2. Run the enhancement (denoise, colour-correct, upscale, sharpen):
+2. Run the enhancement (denoise, colour-correct, upscale, sharpen, and build all three sizes):
    ```bash
    python3 tools/enhance_images.py
    ```
+   This automatically writes three WebP files into `assets/projects/`:
+   - `<name>.webp` — 1400 px long edge (desktop / Retina)
+   - `<name>-800.webp` — 800 px long edge (phones via `srcset`)
+   - `<name>-thumb.webp` — 160 px long edge (64 px thumbnail buttons)
 3. In `content.js`, add or update the item in that project's `media.items`:
-   `{ "src": "assets/projects/<file>.webp?v=1", "alt": "What the photo shows", "position": "50% 50%" }`
-   - The script saves photos as WebP (much smaller than JPG, same quality).
+   `{ "src": "assets/projects/<file>.webp?v=1", "width": 1400, "height": 1050, "alt": "What the photo shows", "position": "50% 50%" }`
+   - `main.js` automatically wires `-800.webp` into `srcset` and `-thumb.webp` into the thumbnail strip.
+   - `width` and `height` should match the printed pixel dimensions of `<file>.webp` so the page never jumps while loading.
    - `position` is the focus point used when the photo is cropped (x% y%).
    - Raise the `?v=` number whenever you replace a file that has the same name.
 

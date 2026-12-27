@@ -37,6 +37,21 @@
       <span>Image coming soon</span>
     </div>`;
 
+  // Derive responsive WebP sibling paths (e.g. photo.webp?v=2 -> photo-800.webp?v=2)
+  const variantSrc = (src, suffix) =>
+    String(src).replace(/\.webp(?=(\?|$))/, `${suffix}.webp`);
+
+  const responsiveImgAttrs = (src, width, height) => {
+    const dims = width && height ? ` width="${width}" height="${height}"` : "";
+    if (!/\.webp(\?|$)/.test(src) || !width || !height) return dims;
+    const longEdge = Math.max(width, height);
+    if (longEdge <= 800) return dims;
+    const w800 = Math.round(width * (800 / longEdge));
+    const srcset = `${esc(variantSrc(src, "-800"))} ${w800}w, ${esc(src)} ${width}w`;
+    const sizes = "(max-width: 860px) calc(100vw - 28px), 460px";
+    return `${dims} srcset="${srcset}" sizes="${sizes}"`;
+  };
+
   // One frame per project. Several items crossfade, chosen with thumbnails below.
   const mediaHTML = (p) => {
     const media = p.media || { items: [] };
@@ -47,24 +62,33 @@
         m.fit ? `object-fit:${m.fit}` : "",
       ].filter(Boolean).join(";");
       const bg = m.background ? ` style="background:${esc(m.background)}"` : "";
+      const imgAttrs = responsiveImgAttrs(m.src, m.width, m.height);
+      const deferredAttrs = i === 0
+        ? `src="${esc(m.src)}"${imgAttrs}`
+        : `data-src="${esc(m.src)}"${imgAttrs.replace(/ srcset="/, ' data-srcset="')}`;
       const inner = m.type === "video"
         ? `<button class="video-poster" type="button" data-video="${esc(m.src)}" data-aspect="${esc(m.videoAspect || "16 / 9")}" data-title="${esc(m.alt)}" aria-label="Play video: ${esc(m.alt)}">
-             <img src="${esc(m.poster)}" alt="" loading="lazy" decoding="async">
+             <img src="${esc(m.poster)}"${responsiveImgAttrs(m.poster, m.width, m.height)} alt="" loading="lazy" decoding="async">
              <span class="video-cta" aria-hidden="true">
                <span class="video-cta__icon"><svg viewBox="0 0 24 24"><path d="M8.5 6v12l10-6z"/></svg></span>
                <span class="video-cta__label">${esc(m.label || "Watch demo")}</span>
              </span>
            </button>`
-        : `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async"${style ? ` style="${esc(style)}"` : ""}>`;
+        : `<img ${deferredAttrs} alt="${esc(m.alt)}" loading="lazy" decoding="async"${style ? ` style="${esc(style)}"` : ""}>`;
       return `<div class="slide${i === 0 ? " is-active" : ""}"${bg}${i === 0 ? "" : " aria-hidden=\"true\""}>${inner}</div>`;
     }).join("");
 
     const thumbs = items.length > 1
       ? `<div class="thumbs" role="group" aria-label="${esc(p.name)} photos">
-          ${items.map((m, i) => `
+          ${items.map((m, i) => {
+            const thumbSrc = /\.webp(\?|$)/.test(m.src) ? variantSrc(m.src, "-thumb") : m.src;
+            const tw = m.width && m.height ? Math.round(m.width * (160 / Math.max(m.width, m.height))) : 160;
+            const th = m.width && m.height ? Math.round(m.height * (160 / Math.max(m.width, m.height))) : 120;
+            return `
             <button class="thumb" type="button" data-index="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-pressed="${i === 0}">
-              <img src="${esc(m.src)}" alt="" loading="lazy"${m.position ? ` style="object-position:${esc(m.position)}"` : ""}>
-            </button>`).join("")}
+              <img src="${esc(thumbSrc)}" width="${tw}" height="${th}" alt="" loading="lazy" decoding="async"${m.position ? ` style="object-position:${esc(m.position)}"` : ""}>
+            </button>`;
+          }).join("")}
         </div>`
       : "";
 
@@ -404,12 +428,20 @@
   }
 
   /* ---------- Photo thumbnails ---------- */
+  const activateSlideImg = (slide) => {
+    const img = slide && slide.querySelector("img[data-src]");
+    if (!img) return;
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  };
   document.getElementById("project-list").addEventListener("click", (e) => {
     const thumb = e.target.closest(".thumb");
     if (!thumb) return;
     const media = thumb.closest(".project__media");
     const index = Number(thumb.dataset.index);
     media.querySelectorAll(".slide").forEach((slide, i) => {
+      if (i === index) activateSlideImg(slide);
       slide.classList.toggle("is-active", i === index);
       slide.setAttribute("aria-hidden", String(i !== index));
     });

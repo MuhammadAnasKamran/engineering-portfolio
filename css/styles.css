@@ -263,8 +263,14 @@ img { display: block; max-width: 100%; }
 
 .glass-hero__stage--frosted {
   z-index: 1;
-  filter: url(#frosted-moisture-glass);
-  will-change: filter;
+}
+
+/* Pre-rendered frosted cutouts include 22% transparent padding on every side
+   so blur & wet-glass refraction never clip; scale 1.44 aligns them 1:1 with
+   the sharp cutouts in the clear windows, with zero live GPU filter cost. */
+.glass-hero__stage--frosted .hero-item {
+  filter: none;
+  scale: 1.44;
 }
 
 .glass-hero__stage--clear {

@@ -79,21 +79,29 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/hv-charger-box-1.webp?v=2",
+            "width": 1400,
+            "height": 1050,
             "alt": "The assembled HV charger box enclosure with its front panel, connectors and controls",
             "position": "50% 50%"
           },
           {
             "src": "assets/projects/hv-charger-box-2.webp?v=2",
+            "width": 1400,
+            "height": 1050,
             "alt": "Inside the charger box, showing the wiring, contactor and power conversion modules",
             "position": "50% 50%"
           },
           {
             "src": "assets/projects/hv-charger-box-3.webp?v=2",
+            "width": 1400,
+            "height": 1050,
             "alt": "The 3D-printed enclosure holding the discharge and shutdown PCBs",
             "position": "50% 50%"
           },
           {
             "src": "assets/projects/hv-charger-box-4.webp?v=2",
+            "width": 1400,
+            "height": 1050,
             "alt": "The completed charger box with its locking high-voltage connectors and labelled wiring",
             "position": "50% 50%"
           }
@@ -133,6 +141,8 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/gpu-immersion-cooling.webp?v=3",
+            "width": 1050,
+            "height": 1400,
             "alt": "The assembled 4-layer ESP32-S3 control board with screw terminals for the pump, fans, LEDs and sensors",
             "position": "45% 48%"
           }
@@ -170,8 +180,10 @@ window.CONTENT = {
         "items": [
           {
             "type": "video",
-            "src": "assets/video/ai-cad-drawing-demo.mp4?v=3",
+            "src": "assets/video/ai-cad-drawing-demo.mp4?v=4",
             "poster": "assets/projects/ai-cad-drawing-poster.webp",
+            "width": 1200,
+            "height": 660,
             "videoAspect": "20 / 11",
             "label": "Watch demo · 0:53",
             "alt": "Demo video of the AI drawing tool generating a 2D drawing from a part number"
@@ -207,11 +219,15 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/clp-inspection-robot-1.webp?v=3",
+            "width": 1400,
+            "height": 1050,
             "alt": "Top view of the six-section ring robot assembled on the lab floor",
             "position": "50% 50%"
           },
           {
             "src": "assets/projects/clp-inspection-robot-2.webp?v=3",
+            "width": 1400,
+            "height": 1051,
             "alt": "Side view of the ring robot showing the carbon-fibre panels, wiring and sensor modules",
             "position": "52% 62%"
           }
@@ -245,11 +261,15 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/underwater-rov-1.webp?v=3",
+            "width": 1400,
+            "height": 824,
             "alt": "The ROV from above, with three thrusters, red gripper arms and foam buoyancy blocks",
             "position": "0% 50%"
           },
           {
             "src": "assets/projects/underwater-rov-2.webp?v=3",
+            "width": 1057,
+            "height": 1400,
             "alt": "Joystick controller with an Arduino and the 12 V to 5 V buck converter",
             "position": "55% 55%"
           }
@@ -284,11 +304,15 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/generator-power-monitor-1.webp?v=3",
+            "width": 1050,
+            "height": 1400,
             "alt": "Breadboard power monitor with an Arduino Nano and INA219, showing voltage, current and power on an LCD",
             "position": "50% 64%"
           },
           {
             "src": "assets/projects/generator-power-monitor-2.webp?v=3",
+            "width": 1050,
+            "height": 1400,
             "alt": "The team-built axial-flux generator with its copper stator coils",
             "position": "45% 55%"
           }
@@ -321,6 +345,8 @@ window.CONTENT = {
         "items": [
           {
             "src": "assets/projects/robotic-arm-cad.webp?v=3",
+            "width": 1400,
+            "height": 1185,
             "alt": "SOLIDWORKS render of the six-joint robotic arm on its base with the control board",
             "fit": "contain",
             "background": "#FFFFFF"

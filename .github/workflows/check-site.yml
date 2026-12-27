@@ -1,0 +1,79 @@
+name: Check HTML and local links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML with W3C Nu HTML Checker
+        uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: .
+          match: "index.html 404.html"
+          extra: "--also-check-svg"
+
+      - name: Check JSON-LD, manifest, sitemap, and local asset paths
+        run: |
+          python3 - <<'PY'
+          import json, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path(".")
+
+          # 1. Validate JSON-LD in index.html
+          html = (root / "index.html").read_text(encoding="utf-8")
+          m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+          assert m, "Missing JSON-LD structured data in index.html"
+          json.loads(m.group(1))
+
+          # 2. Validate site.webmanifest and sitemap.xml
+          manifest = json.loads((root / "site.webmanifest").read_text(encoding="utf-8"))
+          for icon in manifest.get("icons", []):
+              assert (root / icon["src"]).is_file(), f"Missing manifest icon: {icon['src']}"
+          ET.parse(root / "sitemap.xml")
+
+          # 3. Check local src/href paths in index.html and 404.html
+          missing = []
+          for fn in ("index.html", "404.html"):
+              text = (root / fn).read_text(encoding="utf-8")
+              for attr in re.findall(r'(?:src|href)="([^"]+)"', text):
+                  if attr.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  clean = attr.split("?", 1)[0]
+                  if clean.startswith("/engineering-portfolio/"):
+                      clean = clean[len("/engineering-portfolio/"):]
+                  if not clean:
+                      continue
+                  if not (root / clean).exists():
+                      missing.append(f"{fn}: {attr}")
+
+          # 4. Check all project media, -800, -thumb, logos, and videos in content.js
+          content_js = (root / "content.js").read_text(encoding="utf-8")
+          for asset in re.findall(r'"(assets/[^"]+)"', content_js):
+              clean = asset.split("?", 1)[0]
+              if not (root / clean).is_file():
+                  missing.append(f"content.js: {asset}")
+              if clean.startswith("assets/projects/") and clean.endswith(".webp"):
+                  for suffix in ("-800.webp", "-thumb.webp"):
+                      variant = clean[:-5] + suffix
+                      if not (root / variant).is_file():
+                          missing.append(f"content.js missing responsive variant: {variant}")
+
+          if missing:
+              print("Broken local asset links found:")
+              for item in missing:
+                  print("  -", item)
+              raise SystemExit(1)
+          print("All HTML structured data, manifest, sitemap, and local asset links verified.")
+          PY

@@ -20,10 +20,11 @@ assets/
   projects/           Project photos (web-ready, enhanced)
   video/              Demo video (MP4)
   cursor/             Custom cursor (1x + 2x)
-  meta/               Favicons and the link-preview image (share.jpg)
+  meta/               Favicons and the link-preview image (share-2026.jpg)
 tools/
   enhance_images.py        Re-creates the web photos (1400 px, 800 px, 160 px thumbs)
   generate_frosted_hero.py Re-creates the pre-frosted hero cutouts
+  generate_share_image.py  Re-creates assets/meta/share-2026.jpg (1200x630)
   cursor.svg               Source drawing of the cursor
 source-images/        Your original photos and video (local only, not uploaded)
   comparisons/        Before/after sheets from the photo enhancement
@@ -101,6 +102,13 @@ sed -i '' 's/?v=39/?v=40/g' index.html
 python3 -m http.server 8080
 ```
 then open http://localhost:8080
+
+### Before you push (quick checklist)
+1. **Bump `?v=` version numbers** in `index.html` (and `404.html` if `css/styles.css` changed) whenever you edit `css/styles.css`, `js/main.js`, `content.js`, or replace an image/video with the same filename.
+2. **Validate HTML**: paste your live URL (or upload `index.html` and `404.html`) into https://validator.w3.org/nu/ and confirm zero errors. (GitHub Actions also runs an automated HTML & broken-link check on every push.)
+3. **Check the browser console**: open `http://localhost:8080`, open DevTools → Console, and verify zero red errors and zero failed image/video requests on desktop and mobile sizes.
+4. **Test link previews** (whenever you change `og:` tags or `share-2026.jpg`): check Facebook Sharing Debugger, LinkedIn Post Inspector, opengraph.xyz, Telegram `@WebpageBot`, and send yourself the link with `?v=2` on WhatsApp/iMessage.
+5. **Run Lighthouse**: in Chrome DevTools → Lighthouse (or https://pagespeed.web.dev/ after pushing), check Mobile & Desktop scores (Performance, Accessibility, Best Practices, SEO).
 
 ---
 

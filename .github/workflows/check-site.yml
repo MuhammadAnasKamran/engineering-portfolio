@@ -20,8 +20,7 @@ jobs:
         uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
           root: .
-          match: "index.html 404.html"
-          extra: "--also-check-svg"
+          extra: "--match *.html"
 
       - name: Check JSON-LD, manifest, sitemap, and local asset paths
         run: |
